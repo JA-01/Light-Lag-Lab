@@ -37,7 +37,9 @@ The default model is **DeepSeek V4.1 Flash** (`deepseek-v4.1-flash-1017`). Use `
 - **First instinct:** A short, literal reaction stays visible on the left.
 - **Revisions:** The same model reworks its previous reply for tone and possible subtext. Each draft appears as it arrives, the progress bar advances, and **Earlier drafts** keeps the prior versions available.
 
-A completed run makes **11 model calls**. The dashboard measures elapsed time without adding a delay. It changes the model’s instructions as well as giving it revision passes, so it does not isolate the effect of waiting.
+A completed run requires **11 successful model calls**. The dashboard measures elapsed time without adding a delay. It changes the model’s instructions as well as giving it revision passes, so it does not isolate the effect of waiting.
+
+On Lumen, DeepSeek V4.1 Flash uses short, non-thinking completions. If one call times out, the dashboard retries that step once without discarding earlier drafts. A run makes at most one automatic retry.
 
 Use fictional messages. The app sends them to the configured provider but does not save them.
 

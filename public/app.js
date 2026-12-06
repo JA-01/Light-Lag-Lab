@@ -130,7 +130,11 @@ form.addEventListener('submit', async (event) => {
     if (!response.ok) throw new Error((await response.json()).error);
 
     for await (const update of events(response.body)) {
+      status.classList.toggle('visually-hidden', update.type !== 'retry');
       switch (update.type) {
+        case 'retry':
+          status.textContent = update.message;
+          break;
         case 'immediate':
           showReply(immediate, update.text, 'ready', update.elapsedMs);
           revisionBar.max = update.totalRounds;
@@ -161,6 +165,7 @@ form.addEventListener('submit', async (event) => {
     errorBox.textContent = error instanceof TypeError ? 'Connection lost. Check the server and try again.' : error.message;
     errorBox.hidden = false;
   } finally {
+    status.classList.add('visually-hidden');
     setRunning(false);
   }
 });

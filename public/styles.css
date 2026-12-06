@@ -117,6 +117,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .revision-history ol { margin: var(--space-xs) 0 0; padding-inline-start: var(--space-lg); }
 .revision-history li { overflow-wrap: anywhere; white-space: pre-wrap; }
 .revision-history li + li { margin-top: var(--space-xs); }
+.run-status { margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
 .field-error, .run-error { margin-top: var(--space-xs); color: var(--color-error); font-size: var(--text-sm); }
 noscript p { margin-top: var(--space-xs); color: var(--color-muted); }
 
