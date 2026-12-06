@@ -6,7 +6,7 @@ Compare an LLM’s first instinct with what it says after ten revisions.
 
 ## Deploy on Vercel
 
-Import this repository into Vercel and deploy the `vercel` branch. Use the **Other** framework preset and enable **Fluid Compute**. Set `LUMEN_API_KEY` as a server-side environment variable and redeploy. `LUMEN_MODEL` is optional.
+Import this repository into Vercel and deploy `main`. Use the **Other** framework preset and enable **Fluid Compute**. Set `LUMEN_API_KEY` as a server-side environment variable and redeploy. `LUMEN_MODEL` is optional.
 
 The app does not require sign-in. To share the URL publicly, use an environment without Vercel Deployment Protection. Public runs use your provider quota; consider a Vercel Firewall rate limit on `POST /api/compare` before sharing widely.
 
@@ -40,12 +40,12 @@ The default model is **DeepSeek V4.1 Flash** (`deepseek-v4.1-flash-1017`). Use `
 
 ## What a run shows
 
-- **First instinct:** A short, literal reaction stays visible on the left.
-- **Revisions:** The same model reworks its previous reply for tone and possible subtext. Each draft appears as it arrives, the progress bar advances, and **Earlier drafts** keeps the prior versions available.
+- **First instinct:** The first reply is written as if the model had only a few seconds to react. It stays visible on the left.
+- **Revisions:** Each revision tells the model that 4.4 more minutes have passed, reaching 44 minutes at revision 10: the minimum Earth–Mars reply loop at 22 minutes each way. The model reworks or keeps its previous draft. Each draft appears as it arrives, the progress bar advances, and **Earlier drafts** keeps the prior versions available.
 
-A completed run requires **11 successful model calls**. The dashboard measures elapsed time without adding a delay. It changes the model’s instructions as well as giving it revision passes, so it does not isolate the effect of waiting.
+A completed run requires **11 successful model calls**. Every call uses the same instructions except for the stated thinking time, which is fictional: the dashboard measures real elapsed time without adding a delay. Because the instructions describe how replies change with time, the shift from blunt to considered is prompted; it does not isolate an effect of waiting.
 
-On Lumen, DeepSeek V4.1 Flash uses short, non-thinking completions. If one call times out, the dashboard retries that step once without discarding earlier drafts. A run makes at most one automatic retry.
+On Lumen, DeepSeek V4.1 Flash uses short, non-thinking completions. If one call times out, the dashboard retries that step once without discarding earlier drafts. A run makes at most one automatic retry and stops after 285 seconds, inside the hosted function's 300-second limit; completed drafts stay visible.
 
 Use fictional messages. The app sends them to the configured provider but does not save them.
 
