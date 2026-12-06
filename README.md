@@ -1,39 +1,50 @@
-# light-lag-lab
+# Light-Lag Lab
 
-## Working literature review
+Compare an LLM’s first instinct with what it says after ten revisions.
 
-Working literature review for NeuroHack Fall 2026, **Theory & Research**.
+![Light-Lag Lab showing the first reply beside the tenth revision, with the progress bar at 10 of 10](assets/dashboard.png)
 
-Start with [the review map and method](research/00-review-method-and-map.md).
+## Run locally
 
-- [Clinical BCI and closed-loop evidence](research/clinical-bci-and-closed-loop.md)
-- [Noninvasive decoding and evaluation](research/noninvasive-decoding-and-evaluation.md)
-- [Ethics, governance, and human impact](research/ethics-governance-and-human-impact.md)
-- [Proposal directions and discussion questions](research/proposal-directions.md)
+Requires **Node.js 22 or later**. No dependencies to install.
 
-These are exploratory research notes, not a finished submission or systematic review. Findings include source links, evidence limits, and distinctions between demonstrated results and proposed 2046 scenarios. No project direction has been selected for the team.
+1. Add your [NCSA Lumen API key](https://lumen.ncsa.illinois.edu/help/connect) to a local `.env` file:
 
-## The Light-Lag Social Brain
+   ```dotenv
+   LUMEN_API_KEY=your_key_here
+   ```
 
-[Read the research brief](research/Interplanetary_Social_Neuroscience_2046.md): what Earth–Mars communication delays might change about rejection, empathy, and close relationships, and how to test a delay-aware protocol before deploying it.
+2. Start the dashboard:
 
-[Selected papers](papers/)
+   ```sh
+   npm start
+   ```
 
-## Light-Lag Lab
+3. Open [127.0.0.1:3000](http://127.0.0.1:3000), pick a preset or write a fictional message, and select **Run**.
 
-A local dashboard that compares an LLM’s first reaction with its revised replies. The first pass asks for a short, literal reaction. The same model then revises it ten times for tone and possible subtext. Each draft appears beside the first reply as it arrives, with a progress bar and an expandable history. The wait comes from those extra calls, not a timer.
+The default model is **DeepSeek V4.1 Flash** (`deepseek-v4.1-flash-1017`). Use `LUMEN_MODEL` to select another model from the [Lumen Model Dashboard](https://lumen.ncsa.illinois.edu/models), or `LUMEN_BASE_URL` to point to another Lumen instance.
 
-Requires Node.js 22 or later. Set credentials in your environment or a local `.env` file:
+<details>
+<summary>Other providers</summary>
 
-- **NCSA Lumen:** Set `LUMEN_API_KEY`. The default model is DeepSeek V4.1 Flash (`deepseek-v4.1-flash-1017`). Set `LUMEN_MODEL` to override it with a model ID from the [Lumen Model Dashboard](https://lumen.ncsa.illinois.edu/models). The server defaults to `https://lumen.ncsa.illinois.edu/v1`; `LUMEN_BASE_URL` overrides it for a different Lumen instance.
-- **Direct DeepSeek:** Set `DEEPSEEK_API_KEY`. The default model is `deepseek-flash`; `DEEPSEEK_MODEL` overrides it. Direct DeepSeek uses non-thinking mode for both replies so the additional wait comes from revising.
+- **Direct DeepSeek:** Set `DEEPSEEK_API_KEY` instead of `LUMEN_API_KEY`. The default is `deepseek-flash`; use `DEEPSEEK_MODEL` to override it.
+- **OpenAI-compatible API:** If neither key is set, use `OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY`. The key is optional for custom endpoints that don’t require authentication.
 
-Start the dashboard:
+</details>
 
-```sh
-npm start
-```
+## What a run shows
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Pick a fictional example or write your own and select **Run**. A completed run makes 11 model requests.
+- **First instinct:** A short, literal reaction stays visible on the left.
+- **Revisions:** The same model reworks its previous reply for tone and possible subtext. Each draft appears as it arrives, the progress bar advances, and **Earlier drafts** keeps the prior versions available.
 
-Lumen settings take precedence over a direct DeepSeek key. If neither is set, `OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY` can still configure an OpenAI-compatible provider. A custom endpoint can omit the key if it does not require authentication. The app does not save prompts or responses; the configured provider may handle them differently.
+A completed run makes **11 model calls**. The dashboard measures elapsed time without adding a delay. It changes the model’s instructions as well as giving it revision passes, so it does not isolate the effect of waiting.
+
+Use fictional messages. The app sends them to the configured provider but does not save them.
+
+## Research
+
+Built for **NeuroHack Fall 2026, Theory & Research**. The research asks how people might interpret silence when messaging between Earth and Mars, and whether making the delay visible changes that interpretation.
+
+- [The Light-Lag Social Brain](research/Interplanetary_Social_Neuroscience_2046.md): the proposal and study design.
+- [Literature review map](research/00-review-method-and-map.md): scope, methods, and links to the review notes.
+- [Selected papers](papers/): source PDFs.
