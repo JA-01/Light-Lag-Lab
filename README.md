@@ -4,6 +4,12 @@ Compare an LLM’s first instinct with what it says after ten revisions.
 
 ![Light-Lag Lab showing the first reply beside the tenth revision, with the progress bar at 10 of 10](assets/dashboard.png)
 
+## Deploy on Vercel
+
+Import this repository into Vercel and deploy the `vercel` branch. Use the **Other** framework preset and enable **Fluid Compute**. Set `LUMEN_API_KEY` as a server-side environment variable and redeploy. `LUMEN_MODEL` is optional.
+
+The app does not require sign-in. To share the URL publicly, use an environment without Vercel Deployment Protection. Public runs use your provider quota; consider a Vercel Firewall rate limit on `POST /api/compare` before sharing widely.
+
 ## Run locally
 
 Requires **Node.js 22 or later**. No dependencies to install.
