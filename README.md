@@ -6,12 +6,9 @@ Compare an LLM’s first instinct with what it says after ten revisions.
 
 ## Deploy on Vercel
 
-Import this repository into Vercel and deploy the `vercel` branch. Use the **Other** framework preset and enable **Fluid Compute**; `vercel.json` handles the static assets and streaming Node.js function. Set these Vercel environment variables for the environment you deploy, then redeploy:
+Import this repository into Vercel and deploy the `vercel` branch. Use the **Other** framework preset and enable **Fluid Compute**. Set `LUMEN_API_KEY` as a server-side environment variable and redeploy. `LUMEN_MODEL` is optional.
 
-- `LUMEN_API_KEY`: your server-side provider key. `LUMEN_MODEL` is optional.
-- `LAB_ACCESS_CODE`: a long, unique password to share with people who should be able to run the lab. Do not reuse the API key.
-
-Open the deployed URL and sign in with username `lab` and the access code as the password. The hosted app requires the code before serving the dashboard or making model calls. Local use does not require it.
+The app does not require sign-in. To share the URL publicly, use an environment without Vercel Deployment Protection. Public runs use your provider quota; consider a Vercel Firewall rate limit on `POST /api/compare` before sharing widely.
 
 ## Run locally
 
