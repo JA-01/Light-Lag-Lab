@@ -1,4 +1,4 @@
-# neurohack
+# neurohack-light-lab
 
 ## Working literature review
 
@@ -23,7 +23,7 @@ These are exploratory research notes, not a finished submission or systematic re
 
 ## Light-Lag Lab
 
-A local dashboard for the presentation’s LLM simulation. It shows the model’s first reply as soon as it returns, then runs ten sequential revisions with the same model and shows only the final reply beside it. The wait comes from those extra calls, not a timer.
+A local dashboard for the presentation’s LLM simulation. The first pass asks for a short, literal reaction. The same model then revises it ten times for tone and possible subtext. Each draft appears beside the first reply as it arrives, with a progress bar and an expandable history. The wait comes from those extra calls, not a timer.
 
 Requires Node.js 22 or later. Set credentials in your environment or a local `.env` file:
 
@@ -36,6 +36,6 @@ Start the dashboard:
 npm start
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Pick a fictional example or write your own and select **Run comparison**. A completed run makes 11 model requests.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Pick a fictional example or write your own and select **Run**. A completed run makes 11 model requests.
 
 Lumen settings take precedence over a direct DeepSeek key. If neither is set, `OPENAI_BASE_URL`, `OPENAI_MODEL`, and `OPENAI_API_KEY` can still configure an OpenAI-compatible provider. A custom endpoint can omit the key if it does not require authentication. The app does not save prompts or responses; the configured provider may handle them differently.

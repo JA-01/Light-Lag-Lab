@@ -3,88 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare an immediate model reply with the final reply after ten revisions.">
-  <title>Light-Lag Lab / NeuroHack</title>
+  <meta name="description" content="Compare a model’s first instinct with each revised reply as it arrives.">
+  <title>Light-Lag Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="shell topbar-inner">
-      <span class="wordmark">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M2 14h5l3-8 4 16 4-12 2 4h6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Light-Lag Lab
-      </span>
-      <span class="project">NeuroHack</span>
-    </div>
-  </header>
-  <main class="shell">
-    <div class="intro">
-      <h1>One message, two replies</h1>
-      <p>See how the same model replies on its first pass and after ten rounds of revision.</p>
-    </div>
-    <div class="workbench">
-      <section class="composer" aria-labelledby="compose-title">
-        <h2 id="compose-title">Test message</h2>
-        <form id="experiment" autocomplete="off" novalidate>
-          <div class="preset-group" role="group" aria-label="Example messages">
-            <button type="button" class="preset" data-message="Okay. Do whatever you want." aria-pressed="true" disabled>Dismissive</button>
-            <button type="button" class="preset" data-message="Seriously? You said you’d be here by now." aria-pressed="false" disabled>Frustrated</button>
-            <button type="button" class="preset" data-message="So I guess the moon gets a vote now." aria-pressed="false" disabled>Offbeat</button>
+  <main class="lab">
+    <h1>Light-Lag Lab</h1>
+    <form id="experiment" autocomplete="off" novalidate>
+      <label for="message">Fictional message</label>
+      <textarea id="message" name="message" rows="2" maxlength="600" aria-describedby="message-help" required>Okay. Do whatever you want.</textarea>
+      <p class="field-error" id="message-help" hidden></p>
+      <div class="actions">
+        <div class="preset-group" role="group" aria-label="Example messages">
+          <button type="button" class="preset" data-message="Okay. Do whatever you want." aria-pressed="true" disabled>Dismissive</button>
+          <button type="button" class="preset" data-message="Seriously? You said you’d be here by now." aria-pressed="false" disabled>Frustrated</button>
+          <button type="button" class="preset" data-message="So I guess the moon gets a vote now." aria-pressed="false" disabled>Offbeat</button>
+        </div>
+        <button type="submit" class="primary" id="run" disabled>Run</button>
+      </div>
+    </form>
+    <noscript><p>Enable JavaScript to run a comparison.</p></noscript>
+
+    <section class="comparison" aria-label="Replies">
+      <p class="tested-message" id="tested-message" hidden></p>
+      <div class="replies">
+        <article class="reply" aria-labelledby="immediate-title">
+          <header class="reply-head">
+            <h2 id="immediate-title">First instinct</h2>
+            <span class="elapsed" id="immediate-time"></span>
+          </header>
+          <p class="reply-text" id="immediate-text"></p>
+        </article>
+        <article class="reply" aria-labelledby="deliberate-title">
+          <header class="reply-head">
+            <h2 id="deliberate-title">Revisions</h2>
+            <span class="elapsed" id="deliberate-time"></span>
+          </header>
+          <div class="revision-progress" id="revision-progress" hidden>
+            <progress id="revision-bar" value="0" aria-label="Revisions completed"></progress>
+            <span class="revision-count" id="revision-count" aria-hidden="true"></span>
           </div>
-          <label for="message">Fictional message <span class="hint">(required)</span></label>
-          <textarea id="message" name="message" rows="4" maxlength="600" aria-describedby="message-help" required>Okay. Do whatever you want.</textarea>
-          <p class="field-help" id="message-help">Pick an example or write your own.</p>
-          <button type="submit" class="primary" id="run" disabled>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5v-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            Run comparison
-          </button>
-        </form>
-        <noscript><p>Enable JavaScript to run a comparison.</p></noscript>
-      </section>
-      <section class="comparison" aria-labelledby="comparison-title">
-        <div class="comparison-head">
-          <h2 id="comparison-title">Reply comparison</h2>
-          <p class="run-status" role="status" id="run-status">No run yet</p>
-        </div>
-        <p class="tested-message" id="tested-message" hidden></p>
-        <div class="replies">
-          <article class="reply" aria-labelledby="immediate-title">
-            <header class="reply-head">
-              <h3 id="immediate-title">Immediate</h3>
-              <p>First pass</p>
-            </header>
-            <p class="reply-text" id="immediate-text" data-state="empty">The first reply appears here.</p>
-            <div class="reply-footer">
-              <span class="hint">Elapsed</span>
-              <span class="elapsed" id="immediate-time">Not measured</span>
-            </div>
-          </article>
-          <article class="reply" aria-labelledby="deliberate-title">
-            <header class="reply-head">
-              <h3 id="deliberate-title">Deliberate</h3>
-              <p>After 10 revision rounds</p>
-            </header>
-            <p class="reply-text" id="deliberate-text" data-state="empty">The final revised reply appears here.</p>
-            <div class="reply-footer">
-              <span class="hint">Elapsed</span>
-              <span class="elapsed" id="deliberate-time">Not measured</span>
-            </div>
-          </article>
-        </div>
-        <div class="progress-row" id="progress-row" hidden>
-          <progress id="rounds" max="10" value="0" aria-label="Revision progress"></progress>
-          <span id="round-label" aria-hidden="true">0 / 10 rounds</span>
-        </div>
-        <p class="run-error" id="run-error" role="alert" hidden></p>
-      </section>
-    </div>
-    <footer class="app-note">
-      <p>This is an LLM simulation, not a human study. Messages are sent to the configured model and not saved by this app.</p>
-    </footer>
+          <p class="reply-text" id="deliberate-text"></p>
+          <details class="revision-history" id="revision-history" hidden>
+            <summary>Earlier drafts</summary>
+            <ol id="earlier-drafts"></ol>
+          </details>
+        </article>
+      </div>
+      <p class="visually-hidden" id="run-status" role="status"></p>
+      <p class="run-error" id="run-error" role="alert" hidden></p>
+    </section>
   </main>
 </body>
 </html>

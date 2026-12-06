@@ -6,11 +6,14 @@ const presets = Array.from(form.querySelectorAll('.preset'));
 const testedMessage = document.querySelector('#tested-message');
 const status = document.querySelector('#run-status');
 const errorBox = document.querySelector('#run-error');
-const progressRow = document.querySelector('#progress-row');
-const progress = document.querySelector('#rounds');
-const roundLabel = document.querySelector('#round-label');
+const revisionProgress = document.querySelector('#revision-progress');
+const revisionBar = document.querySelector('#revision-bar');
+const revisionCount = document.querySelector('#revision-count');
+const revisionHistory = document.querySelector('#revision-history');
+const earlierDrafts = document.querySelector('#earlier-drafts');
 const immediate = replyView('immediate');
 const deliberate = replyView('deliberate');
+let resultMessage = '';
 
 function replyView(id) {
   return {
@@ -19,10 +22,10 @@ function replyView(id) {
   };
 }
 
-function showReply(view, text, state, elapsedMs) {
+function showReply(view, text = '', state = 'empty', elapsedMs) {
   view.text.textContent = text;
   view.text.dataset.state = state;
-  view.time.textContent = elapsedMs === undefined ? 'Not measured'
+  view.time.textContent = elapsedMs === undefined ? ''
     : elapsedMs < 1000 ? `${elapsedMs} ms` : `${(elapsedMs / 1000).toFixed(1)} s`;
 }
 
@@ -32,8 +35,15 @@ function selectPreset() {
   }
 }
 
+function showResultMessage() {
+  const changed = resultMessage && messageInput.value.trim() !== resultMessage;
+  testedMessage.hidden = !changed;
+  if (changed) testedMessage.textContent = `Replies to: ${resultMessage}`;
+}
+
 function setMessageError(error = '') {
-  messageHelp.textContent = error || 'Pick an example or write your own.';
+  messageHelp.textContent = error;
+  messageHelp.hidden = !error;
   if (error) messageInput.setAttribute('aria-invalid', 'true');
   else messageInput.removeAttribute('aria-invalid');
 }
@@ -44,20 +54,33 @@ function setRunning(running) {
   for (const preset of presets) preset.disabled = running;
 }
 
-function setProgress(round) {
-  progress.value = round;
-  roundLabel.textContent = `${round} / ${progress.max} rounds`;
+function setRevisionProgress(round) {
+  revisionBar.value = round;
+  revisionCount.textContent = `${round} / ${revisionBar.max}`;
+}
+
+function showRevision({ text, round, elapsedMs }) {
+  if (revisionBar.value > 0) {
+    const earlier = document.createElement('li');
+    earlier.textContent = deliberate.text.textContent;
+    earlierDrafts.append(earlier);
+    revisionHistory.hidden = false;
+  }
+  setRevisionProgress(round);
+  showReply(deliberate, text, 'ready', elapsedMs);
 }
 
 for (const preset of presets) {
   preset.addEventListener('click', () => {
     messageInput.value = preset.dataset.message;
     selectPreset();
+    showResultMessage();
     setMessageError();
   });
 }
 messageInput.addEventListener('input', () => {
   selectPreset();
+  showResultMessage();
   if (messageInput.hasAttribute('aria-invalid') && messageInput.value.trim()) setMessageError();
 });
 
@@ -85,15 +108,17 @@ form.addEventListener('submit', async (event) => {
   }
 
   setRunning(true);
-  setProgress(0);
-  progressRow.hidden = true;
+  resultMessage = '';
+  showResultMessage();
   errorBox.hidden = true;
-  testedMessage.textContent = `Tested message: ${message}`;
-  testedMessage.hidden = false;
+  revisionProgress.hidden = true;
+  revisionBar.value = 0;
+  revisionHistory.hidden = true;
+  revisionHistory.open = false;
+  earlierDrafts.replaceChildren();
   status.textContent = 'Getting first reply';
-  showReply(immediate, 'Waiting for the first reply…', 'pending');
-  showReply(deliberate, 'Revisions start after the first reply.', 'pending');
-  let firstReady = false;
+  showReply(immediate, 'Waiting…', 'pending');
+  showReply(deliberate);
   let finalReady = false;
 
   try {
@@ -108,17 +133,19 @@ form.addEventListener('submit', async (event) => {
       switch (update.type) {
         case 'immediate':
           showReply(immediate, update.text, 'ready', update.elapsedMs);
-          showReply(deliberate, 'Revising the first reply…', 'pending');
-          progressRow.hidden = false;
-          status.textContent = 'Revising';
-          firstReady = true;
+          revisionBar.max = update.totalRounds;
+          setRevisionProgress(0);
+          revisionProgress.hidden = false;
+          showReply(deliberate, 'Revising…', 'pending');
+          status.textContent = 'First reply ready. Revising.';
+          resultMessage = message;
           break;
         case 'revision':
-          setProgress(update.round);
+          showRevision(update);
+          status.textContent = `Revision ${update.round} of ${revisionBar.max} ready.`;
           break;
         case 'deliberate':
-          showReply(deliberate, update.text, 'ready', update.elapsedMs);
-          setProgress(update.round);
+          showRevision(update);
           status.textContent = 'Complete';
           finalReady = true;
           break;
@@ -128,9 +155,9 @@ form.addEventListener('submit', async (event) => {
     }
     if (!finalReady) throw new Error('The run ended early. Try again.');
   } catch (error) {
-    if (!firstReady) showReply(immediate, 'No reply generated.', 'empty');
-    showReply(deliberate, firstReady ? 'Revision stopped.' : 'No revisions started.', 'empty');
-    status.textContent = firstReady ? 'Incomplete run' : 'Run failed';
+    if (!resultMessage) showReply(immediate);
+    if (revisionBar.value === 0) showReply(deliberate);
+    status.textContent = '';
     errorBox.textContent = error instanceof TypeError ? 'Connection lost. Check the server and try again.' : error.message;
     errorBox.hidden = false;
   } finally {
