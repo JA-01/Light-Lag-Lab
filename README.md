@@ -15,6 +15,8 @@ These are exploratory research notes, not a finished submission or systematic re
 
 ## The Light-Lag Social Brain
 
+**Neurohack presentation:** [Editable PowerPoint with speaker notes](presentation/Neurohack_Light_Lag_Social_Brain.pptx) · [PDF](presentation/Neurohack_Light_Lag_Social_Brain.pdf). Five-minute talk with sources and methods in two backup slides.
+
 [Read the research brief](Interplanetary_Social_Neuroscience_2046.md): what Earth–Mars communication delays might change about rejection, empathy, and close relationships, and how to test a delay-aware protocol before deploying it.
 
 [Selected papers and source notes](papers/README.md)
