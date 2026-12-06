@@ -1,5 +1,7 @@
 # neurohack
 
+## Working literature review
+
 Working literature review for NeuroHack Fall 2026, **Theory & Research**.
 
 Start with [the review map and method](research/00-review-method-and-map.md).
@@ -10,3 +12,9 @@ Start with [the review map and method](research/00-review-method-and-map.md).
 - [Proposal directions and discussion questions](research/proposal-directions.md)
 
 These are exploratory research notes, not a finished submission or systematic review. Findings include source links, evidence limits, and distinctions between demonstrated results and proposed 2046 scenarios. No project direction has been selected for the team.
+
+## The Light-Lag Social Brain
+
+[Read the research brief](Interplanetary_Social_Neuroscience_2046.md): what Earth–Mars communication delays might change about rejection, empathy, and close relationships, and how to test a delay-aware protocol before deploying it.
+
+[Selected papers and source notes](papers/README.md)
