@@ -15,15 +15,13 @@ These are exploratory research notes, not a finished submission or systematic re
 
 ## The Light-Lag Social Brain
 
-**Neurohack presentation:** [Editable PowerPoint with speaker notes](presentation/Neurohack_Light_Lag_Social_Brain.pptx) · [PDF](presentation/Neurohack_Light_Lag_Social_Brain.pdf). Five-minute talk with sources and methods in two backup slides.
-
 [Read the research brief](research/Interplanetary_Social_Neuroscience_2046.md): what Earth–Mars communication delays might change about rejection, empathy, and close relationships, and how to test a delay-aware protocol before deploying it.
 
 [Selected papers](papers/)
 
 ## Light-Lag Lab
 
-A local dashboard for the presentation’s LLM simulation. The first pass asks for a short, literal reaction. The same model then revises it ten times for tone and possible subtext. Each draft appears beside the first reply as it arrives, with a progress bar and an expandable history. The wait comes from those extra calls, not a timer.
+A local dashboard that compares an LLM’s first reaction with its revised replies. The first pass asks for a short, literal reaction. The same model then revises it ten times for tone and possible subtext. Each draft appears beside the first reply as it arrives, with a progress bar and an expandable history. The wait comes from those extra calls, not a timer.
 
 Requires Node.js 22 or later. Set credentials in your environment or a local `.env` file:
 
