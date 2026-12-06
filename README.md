@@ -1,1 +1,12 @@
 # neurohack
+
+Working literature review for NeuroHack Fall 2026, **Theory & Research**.
+
+Start with [the review map and method](research/00-review-method-and-map.md).
+
+- [Clinical BCI and closed-loop evidence](research/clinical-bci-and-closed-loop.md)
+- [Noninvasive decoding and evaluation](research/noninvasive-decoding-and-evaluation.md)
+- [Ethics, governance, and human impact](research/ethics-governance-and-human-impact.md)
+- [Proposal directions and discussion questions](research/proposal-directions.md)
+
+These are exploratory research notes, not a finished submission or systematic review. Findings include source links, evidence limits, and distinctions between demonstrated results and proposed 2046 scenarios. No project direction has been selected for the team.
