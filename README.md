@@ -4,6 +4,15 @@ Compare an LLM’s first instinct with what it says after ten revisions.
 
 ![Light-Lag Lab showing the first reply beside the tenth revision, with the progress bar at 10 of 10](assets/dashboard.png)
 
+## Deploy on Vercel
+
+Import this repository into Vercel and deploy the `vercel` branch. Use the **Other** framework preset and enable **Fluid Compute**; `vercel.json` handles the static assets and streaming Node.js function. Set these Vercel environment variables for the environment you deploy, then redeploy:
+
+- `LUMEN_API_KEY`: your server-side provider key. `LUMEN_MODEL` is optional.
+- `LAB_ACCESS_CODE`: a long, unique password to share with people who should be able to run the lab. Do not reuse the API key.
+
+Open the deployed URL and sign in with username `lab` and the access code as the password. The hosted app requires the code before serving the dashboard or making model calls. Local use does not require it.
+
 ## Run locally
 
 Requires **Node.js 22 or later**. No dependencies to install.

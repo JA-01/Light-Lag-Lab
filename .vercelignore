@@ -1,0 +1,6 @@
+.env
+.env.*
+.hallmark/
+research/
+papers/
+assets/

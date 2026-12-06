@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "fluid": true,
+  "functions": {
+    "api/compare.mjs": {
+      "includeFiles": "index.html",
+      "maxDuration": 300,
+      "supportsCancellation": true
+    }
+  },
+  "rewrites": [{ "source": "/", "destination": "/api/compare" }]
+}
