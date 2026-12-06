@@ -1,5 +1,7 @@
 # Light-Lag Lab
 
+**[View the project on Devpost](https://devpost.com/software/lightlag-effects-of-delayed-messaging-on-brain)**
+
 Compare an LLM’s first instinct with what it says after ten revisions.
 
 ![Light-Lag Lab showing the first reply beside the tenth revision, with the progress bar at 10 of 10](assets/dashboard.png)
